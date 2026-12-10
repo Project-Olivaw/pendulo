@@ -183,7 +183,7 @@ up_axis = "-z"
 # a robot with stepper motors on the same frame. [measure] with a still log and an Allan plot.
 gyro_noise_rad_s = 0.005
 gyro_bias_rad_s = 0.03
-gyro_bias_walk_rad_s2 = 0.0003
+gyro_bias_walk_rad_s_sqrt_s = 0.0003
 accel_noise_m_s2 = 0.08
 accel_vibration_m_s2 = 0.6      # [measure] motor vibration seen by the accelerometer. A guess.
 
@@ -247,10 +247,13 @@ imu_timeout_ms = 20             # no good IMU sample for this long: motors off
 saturation_timeout_ms = 400     # wheel speed pinned at the limit for this long: motors off
 
 [estimator]
+# The Kalman and EKF noise terms are computed from the [imu] numbers above.
+# Derivation: docs/derivations/04-tilt-filters.md
 complementary_tau_s = 0.5
-# Kalman and EKF noise, from the [imu] numbers. Derivation: docs/derivations/04-tilt-filters.md
-kalman_angle_noise_rad = 0.02   # trusted accelerometer angle, standing still
-ekf_accel_noise_m_s2 = 0.6
+gyro_noise_scale = 4.0          # the filters assume this many times the gyro noise: model error
+initial_angle_sigma_rad = 0.2   # how wrong the first tilt estimate may be
+initial_bias_sigma_rad_s = 0.05
+gyro_calibration_ms = 1000      # average the gyro for this long, standing still, at boot
 
 [lqr]
 # Bryson's rule: each weight is 1 / (largest acceptable value)^2. docs/derivations/03-lqr.md
@@ -262,9 +265,9 @@ max_input_m_s2 = 2.5
 
 [pid]
 # Pole placement on the linear model. docs/derivations/02-pid.md
-inner_natural_hz = 2.5
+inner_natural_hz = 2.0
 inner_damping = 0.9
-outer_ratio = 6.0               # the speed loop is this many times slower than the tilt loop
+outer_ratio = 12.0              # the speed loop is this many times slower than the tilt loop
 outer_damping = 1.0
 
 [ble]
