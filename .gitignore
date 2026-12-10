@@ -1,0 +1,23 @@
+# Python / simulator
+sim/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Rust
+firmware/target/
+firmware/target-xtensa/
+
+# Video (the kit's own .gitignore covers the rest)
+video/node_modules/
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Secrets
+secrets.toml
+.env
