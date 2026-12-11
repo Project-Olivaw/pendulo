@@ -30,7 +30,7 @@ def printed_parts():
     w, t, tp = wheel.wheel_local(), wheel.tyre_local(), wheel.tyre_local(printed=True)
     return {
         "side_plate": (plate, plate.rotate(ORIGIN, X, 90), "PETG", 2, "flat, outer face down"),
-        "battery_tray": (tray, tray, "PETG", 1, "floor down"),
+        "battery_tray": (tray, tray.rotate(ORIGIN, X, 180), "PETG", 1, "upside down, top face on the bed"),
         "deck": (deck, deck, "PETG", 1, "floor down"),
         "top_plate": (top, top.rotate(ORIGIN, X, 180), "PLA", 1, "upside down, top face on the bed"),
         "board_clamp": (clamp, clamp.rotate(ORIGIN, X, 180), "PLA", 2, "upside down, lip up"),

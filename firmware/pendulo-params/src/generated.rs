@@ -10,21 +10,21 @@ pub const TICK_NS: u32 = 4000000;
 /// Wheel radius.
 pub const WHEEL_RADIUS_M: f32 = 0.045;
 /// Wheel centre to wheel centre.
-pub const TRACK_M: f32 = 0.15;
+pub const TRACK_M: f32 = 0.17;
 /// theta'' = ALPHA theta - BETA u (docs/derivations/01-model.md, eq. 9).
-pub const ALPHA: f32 = 36.7551178;
+pub const ALPHA: f32 = 37.1542879;
 /// See ALPHA.
-pub const BETA: f32 = 11.5185963;
+pub const BETA: f32 = 11.3243719;
 /// u = -K [theta, theta_dot, x - x_ref, v - v_ref] (docs/derivations/03-lqr.md, eq. 10).
-pub const LQR_K: [f32; 4] = [-35.9186788, -4.29649805, -23.0222343, -22.2138356];
+pub const LQR_K: [f32; 4] = [-36.2601055, -4.34558687, -23.0421219, -22.0106478];
 /// Tilt loop, m/s2 per rad (docs/derivations/02-pid.md, eq. 4).
-pub const PID_KP: f32 = 16.9003916;
+pub const PID_KP: f32 = 17.2254991;
 /// Tilt loop, m/s2 per rad/s (eq. 5).
-pub const PID_KD: f32 = 1.96373468;
+pub const PID_KD: f32 = 1.99741471;
 /// Speed loop, rad per m/s (eq. 9).
-pub const PID_KP_V: f32 = 0.65635735;
+pub const PID_KP_V: f32 = 0.638357252;
 /// Speed loop, rad per m (eq. 10).
-pub const PID_KI_V: f32 = 0.343667905;
+pub const PID_KI_V: f32 = 0.334243075;
 /// Largest lean the speed loop may ask for.
 pub const PID_THETA_REF_MAX_RAD: f32 = 0.1;
 /// Wheel rim speed limit.

@@ -10,38 +10,38 @@ times the filament density times a fill factor, plus the `[measure]` masses of t
 | Part | Qty | Size as printed (mm) | Volume (cm3) | Mass each (g) | Material | Orientation |
 | --- | --- | --- | --- | --- | --- | --- |
 | side_plate | 2 | 76.0 x 130.0 x 5.0 | 43.9 | 33 | PETG | flat, outer face down |
-| battery_tray | 1 | 76.0 x 109.6 x 12.0 | 27.5 | 21 | PETG | floor down |
-| deck | 1 | 76.0 x 109.6 x 12.0 | 29.1 | 22 | PETG | floor down |
-| top_plate | 1 | 76.0 x 109.6 x 12.0 | 49.5 | 37 | PLA | upside down, top face on the bed |
-| board_clamp | 2 | 40.0 x 13.6 x 4.0 | 1.8 | 1 | PLA | upside down, lip up |
-| bumper | 2 | 19.0 x 120.0 x 11.0 | 11.1 | 12 | TPU | upside down, nose up |
+| battery_tray | 1 | 76.0 x 129.6 x 12.0 | 30.8 | 23 | PETG | upside down, top face on the bed |
+| deck | 1 | 76.0 x 129.6 x 12.0 | 35.1 | 27 | PETG | floor down |
+| top_plate | 1 | 76.0 x 129.6 x 12.0 | 58.6 | 44 | PLA | upside down, top face on the bed |
+| board_clamp | 2 | 40.0 x 23.6 x 4.0 | 3.4 | 2 | PLA | upside down, lip up |
+| bumper | 2 | 19.0 x 140.0 x 11.0 | 13.0 | 14 | TPU | upside down, nose up |
 | wheel | 2 | 85.0 x 85.0 x 24.0 | 40.9 | 31 | PETG | inner face down |
 | tyre | 2 | 89.0 x 89.0 x 20.0 | 21.4 | 23 | TPU | on its side; printed 1 mm under size |
 | fit_hub | 1 | 22.0 x 22.0 x 10.5 | 3.7 | 3 | PETG | test piece, print first |
 
-Filament: 175 g PETG, 39 g PLA, 71 g TPU.
+Filament: 182 g PETG, 49 g PLA, 75 g TPU.
 
 ## Mass and the pendulum model
 
 | Quantity | Value |
 | --- | --- |
-| Printed parts | 285 g |
+| Printed parts | 306 g |
 | Bought parts and wiring | 861 g |
-| Body (everything that tilts) | 1032 g |
+| Body (everything that tilts) | 1052 g |
 | Wheels with tyres and set screws | 111 g |
-| Centre of mass above the axle, l | 25.8 mm |
-| Centre of mass ahead of the axle | 0.08 mm (static lean -0.18 degrees) |
-| Body inertia about the axle, J | 2.220e-03 kg m2 |
+| Centre of mass above the axle, l | 26.8 mm |
+| Centre of mass ahead of the axle | 0.08 mm (static lean -0.17 degrees) |
+| Body inertia about the axle, J | 2.378e-03 kg m2 |
 | Wheel and rotor inertia, both sides | 1.652e-04 kg m2 |
-| Track, wheel centre to wheel centre | 150 mm |
-| Torque per motor at 5.0 m/s2 | 0.138 N m needed, 0.189 N m assumed available |
+| Track, wheel centre to wheel centre | 170 mm |
+| Torque per motor at 5.0 m/s2 | 0.140 N m needed, 0.189 N m assumed available |
 | Resting tilt after a fall (bumper on the floor) | 91 degrees |
 
 The same numbers are in `mass.toml`, which the simulator reads.
 
 ## Checks
 
-- 93 named components; 146 pairs with touching bounding boxes intersected: none overlaps by more than 0.5 mm3.
+- 93 named components; 153 pairs with touching bounding boxes intersected: none overlaps by more than 0.5 mm3.
 - Every printed part fits a 200 x 200 mm bed in its print orientation.
 - The motors can give the torque the acceleration limit asks for, under the assumed derating.
 

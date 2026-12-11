@@ -47,13 +47,17 @@ def imu_holes():
 
 
 def battery_tray():
-    """Floor, four corner blocks with inserts, two ribs that locate the pack, four strap slots."""
+    """Floor, four corner blocks with inserts, four strap slots. The blocks hang below the floor, beside the
+    motors, and the top is flat, so the pack slides out to the front or the back without taking the frame
+    apart. Optional ribs locate the pack; without them the straps do, and the tray prints top face down."""
     rib, rh = FRAME["rib_mm"], FRAME["battery_rib_height_mm"]
     body = box(-X_H, X_H, -Y_END, Y_END, Z_TRAY, Z_TRAY_TOP)
     x_rib = BAT["width_mm"] / 2 + FAST["slide_fit_mm"] * 2
     y_rib = Y_END - FRAME["block_y_mm"] - rib
     r = box(x_rib, x_rib + rib, -y_rib, y_rib, Z_TRAY_TOP - EPS, Z_TRAY_TOP + rh)
-    body = union(body, *_blocks(Z_TRAY, Z_TRAY + FRAME["block_z_mm"]), r, mirror_x(r))
+    body = union(body, *_blocks(Z_TRAY_TOP - FRAME["block_z_mm"], Z_TRAY_TOP))
+    if rh > 0:
+        body = union(body, r, mirror_x(r))
     x_slot = x_rib + rib + SKIN
     sl, sw = FRAME["strap_slot_length_mm"] / 2, FRAME["strap_slot_width_mm"]
     s = box(x_slot, x_slot + sw, FRAME["strap_y_mm"] - sl, FRAME["strap_y_mm"] + sl, Z_TRAY - EPS, Z_TRAY_TOP + EPS)

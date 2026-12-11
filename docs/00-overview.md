@@ -20,7 +20,7 @@ a number is a prediction it says so.
 | Frame | Printed: two side plates, three cross members, two wheels with TPU tyres, two bumpers |
 | Phone | The `olivaw-pilot` app over Bluetooth LE, unchanged |
 
-About 180 mm wide, 150 mm tall, 1.1 kg (estimated).
+About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed).
 
 ## How it stays up
 

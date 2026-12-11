@@ -66,11 +66,11 @@ web_hole_count = 5
 web_hole_radius_mm = 25.0
 
 [frame]
-inner_width_mm = 110.0          # between the side plates: two motors back to back plus wiring
+inner_width_mm = 130.0          # between the side plates: the pack's length plus 12 mm at each end for its leads
 depth_mm = 76.0                 # along x
 plate_mm = 5.0                  # side plates, printed flat
 plate_bottom_z_mm = 22.0
-tray_bottom_z_mm = 71.0         # battery tray underside: 4.9 mm of air over the motors
+tray_bottom_z_mm = 71.0         # battery tray underside: 4.9 mm of air over the motors. Its corner blocks hang lower, beside them
 floor_mm = 3.0                  # tray and deck plate thickness
 deck_bottom_z_mm = 105.0
 top_bottom_z_mm = 146.0
@@ -84,7 +84,7 @@ window_z1_mm = 135.0
 cable_notch_width_mm = 20.0
 cable_notch_depth_mm = 8.0
 rib_mm = 2.4
-battery_rib_height_mm = 3.0
+battery_rib_height_mm = 0.0     # 0: flat top, the straps locate the pack, and the tray prints with no support
 board_rib_height_mm = 4.0
 board_rib_y_mm = 40.0
 clamp_screw_x_mm = 14.0
@@ -104,7 +104,7 @@ corner_radius_mm = 6.0
 
 [bumper]
 # TPU strips on the top plate: the first thing that touches the floor in a fall.
-length_mm = 120.0
+length_mm = 140.0               # the frame's outer width
 flange_x_mm = 14.0
 flange_z_mm = 3.0
 nose_x_mm = 5.0                 # how far it sticks out in front of the top plate

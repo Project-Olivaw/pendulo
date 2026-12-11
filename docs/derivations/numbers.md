@@ -10,30 +10,30 @@ predicts for that guess. The roadmap's evidence comes from the robot, not from t
 
 | Quantity | Symbol | Value |
 | --- | --- | --- |
-| Body mass | $m_b$ | 1.032 kg |
-| Centre of mass above the axle | $l$ | 25.8 mm |
-| Body inertia about the axle | $J$ | 2.220e-03 kg m² |
+| Body mass | $m_b$ | 1.052 kg |
+| Centre of mass above the axle | $l$ | 26.8 mm |
+| Body inertia about the axle | $J$ | 2.378e-03 kg m² |
 | Wheels | $m_w$ | 0.111 kg |
 | Wheels and rotors | $I_w$ | 1.652e-04 kg m² |
-| Everything along x, as one mass | $M$ | 1.225 kg |
-|  | $\alpha$ | 36.755 1/s² |
-|  | $\beta$ | 11.519 1/m |
-| Unstable pole | $p = \sqrt\alpha$ | 6.06 rad/s: tilt grows e-fold every 165 ms |
-| Acceleration per radian of held lean | $\kappa$ | 3.19 m/s² per rad |
-| Right-half-plane zero |  | 8.74 rad/s |
-| Torque per motor at the acceleration limit | $rMa/2$ | 0.138 N m |
+| Everything along x, as one mass | $M$ | 1.245 kg |
+|  | $\alpha$ | 37.154 1/s² |
+|  | $\beta$ | 11.324 1/m |
+| Unstable pole | $p = \sqrt\alpha$ | 6.10 rad/s: tilt grows e-fold every 164 ms |
+| Acceleration per radian of held lean | $\kappa$ | 3.28 m/s² per rad |
+| Right-half-plane zero |  | 8.70 rad/s |
+| Torque per motor at the acceleration limit | $rMa/2$ | 0.140 N m |
 
 ## Gains
 
 |  | $k_\theta$ | $k_{\dot\theta}$ | $k_x$ | $k_{\dot x}$ |
 | --- | --- | --- | --- | --- |
-| LQR, discrete (firmware) | -35.919 | -4.296 | -23.022 | -22.214 |
-| LQR, continuous | -38.571 | -4.586 | -25.000 | -24.070 |
-| PID cascade, as a state feedback | -16.900 | -1.964 | -5.808 | -11.093 |
+| LQR, discrete (firmware) | -36.260 | -4.346 | -23.042 | -22.011 |
+| LQR, continuous | -38.901 | -4.634 | -25.000 | -23.829 |
+| PID cascade, as a state feedback | -17.225 | -1.997 | -5.758 | -10.996 |
 
-PID: $k_p$ = 16.900, $k_d$ = 1.9637, $k_{pv}$ = 0.6564, $k_{iv}$ = 0.3437.
+PID: $k_p$ = 17.225, $k_d$ = 1.9974, $k_{pv}$ = 0.6384, $k_{iv}$ = 0.3342.
 
-Closed-loop poles, LQR: -28.31, -10.28, -1.31 - 1.20j, -1.31 + 1.20j rad/s. PID cascade: -6.79 - 7.53j, -6.79 + 7.53j, -2.99, -0.69 rad/s.
+Closed-loop poles, LQR: -27.83, -10.29, -1.33 - 1.21j, -1.33 + 1.21j rad/s. PID cascade: -6.77 - 7.57j, -6.77 + 7.57j, -3.00, -0.69 rad/s.
 
 Delay margin of the LQR loop: 7 extra control periods (28 ms).
 
@@ -45,8 +45,8 @@ above the axle, lasting 20 ms.
 
 | Controller | Recovers from 0.1 rad | Largest push, torque inside the budget (N s) | Largest push if the motors had any torque (N s) | Standing tilt RMS (deg) | Drift after 60 s (mm) |
 | --- | --- | --- | --- | --- | --- |
-| PID | yes, settles in 0.33 s | 0.32 | 0.35 | 0.088 | 1 |
-| LQR | yes, settles in 0.08 s | 0.31 | 0.38 | 0.083 | 1 |
+| PID | yes, settles in 0.33 s | 0.34 | 0.37 | 0.088 | 1 |
+| LQR | yes, settles in 0.08 s | 0.33 | 0.40 | 0.083 | 1 |
 
 Torque budget: 0.377 N m for both motors together ([05 Steps](05-steps.md), equation 6). A push that needs more makes a stepper lose steps.
 
@@ -55,9 +55,9 @@ full bias, as if the boot calibration had not run:
 
 | Filter | Standing, RMS error (deg) | Driving and braking, RMS error (deg) | Gyro bias found after 5 s |
 | --- | --- | --- | --- |
-| complementary | 0.828 | 1.530 | no bias state |
-| kalman | 0.265 | 1.667 | 0.0308 of 0.0300 rad/s |
-| ekf | 0.314 | 0.274 | 0.0314 of 0.0300 rad/s |
+| complementary | 0.828 | 1.534 | no bias state |
+| kalman | 0.265 | 1.670 | 0.0308 of 0.0300 rad/s |
+| ekf | 0.315 | 0.275 | 0.0314 of 0.0300 rad/s |
 
 The roadmap asks for under 0.5 degrees RMS against a physical reference, and the bias found in under 5 s.
 On the robot the reference is the camera or the pivot rig of

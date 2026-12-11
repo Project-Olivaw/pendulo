@@ -1,0 +1,171 @@
+[
+ {
+  "id": "T1",
+  "title": "The hub on the shaft",
+  "tag": "`fit_hub`, PETG",
+  "need": [
+   "1 x NEMA 17 motor"
+  ],
+  "img": "t1",
+  "text": "Print `fit_hub` before anything else: ten minutes. Line up the flat in its bore with the flat on the motor shaft and push it on by hand."
+ },
+ {
+  "id": "A1",
+  "title": "Ends of the three cross members",
+  "tag": "x 12",
+  "need": [
+   "12 x M3 insert"
+  ],
+  "img": "a1",
+  "text": "Two inserts in each end of the top plate (orange, with the switch hole), the deck (with the four small pads) and the battery tray (with the strap slots). They go in along the length of the part, flush with the end face."
+ },
+ {
+  "id": "A2",
+  "title": "Deck: the clamp pads",
+  "tag": "x 4",
+  "need": [
+   "4 x M3 insert"
+  ],
+  "img": "a2",
+  "text": "One insert in each of the four pads on top of the deck, from above."
+ },
+ {
+  "id": "A3",
+  "title": "Top plate: the bumpers",
+  "tag": "x 4",
+  "need": [
+   "4 x M3 insert"
+  ],
+  "img": "a3",
+  "text": "One insert near each corner of the top face. The two large holes are for a tether and take no insert."
+ },
+ {
+  "id": "A4",
+  "title": "Wheel hub",
+  "tag": "x 2",
+  "need": [
+   "1 x M3 insert"
+  ],
+  "img": "a4",
+  "text": "One insert in the side of each hub, from inside the cup of the wheel. Go slowly: this one holds the set screw, and it must not close the bore. Look through the bore afterwards."
+ },
+ {
+  "id": "B1",
+  "title": "Tyre on the wheel",
+  "tag": "x 2",
+  "need": [
+   "1 x wheel",
+   "1 x tyre"
+  ],
+  "img": "b1",
+  "text": "The tyre is printed 1 mm smaller than the rim. Warm it in your hands, hook one side over the low lip on the **outer** side of the wheel and work it round until it sits against the tall flange on the inner side."
+ },
+ {
+  "id": "C1",
+  "title": "Board on the deck",
+  "tag": "",
+  "need": [
+   "1 x deck",
+   "1 x wired board"
+  ],
+  "img": "c1",
+  "text": "Lay the wired board on the two ribs of the deck. The ESP32's USB socket points to the **left** side of the robot, the two drivers are at the **front**. Solder joints under the board must clear the ribs."
+ },
+ {
+  "id": "C2",
+  "title": "Two clamps",
+  "tag": "",
+  "need": [
+   "2 x board clamp",
+   "4 x M3 x 8"
+  ],
+  "img": "c2",
+  "text": "A clamp over each long edge of the board, lip over the board, two M3 x 8 each. Snug, not hard: the clamp should hold the board without bending it."
+ },
+ {
+  "id": "D1",
+  "title": "Motor on a side plate",
+  "tag": "x 2",
+  "need": [
+   "1 x side plate",
+   "1 x NEMA 17 motor",
+   "4 x M3 x 8"
+  ],
+  "img": "d1",
+  "text": "Stand a motor on its back, shaft up. Lower a side plate over it: the round boss of the motor fits the large hole. Turn the motor so that its cable leaves towards the **top** of the plate (the end with the long window). Four M3 x 8 into the motor's own threads. Do the same with the second plate: the two are identical."
+ },
+ {
+  "id": "D2",
+  "title": "IMU under the battery tray",
+  "tag": "",
+  "need": [
+   "1 x battery tray",
+   "1 x GY-6500 IMU",
+   "2 x M2 x 4 screw"
+  ],
+  "img": "d2",
+  "text": "Turn the battery tray upside down. Solder four wires to the IMU first (VCC, GND, SCL, SDA), about 120 mm long. The board goes on the centre line with the chip facing **away** from the tray and its two holes towards the front. Two M2 screws into the pilot holes, gently: they cut their own thread in 2.4 mm of plastic."
+ },
+ {
+  "id": "D3",
+  "title": "Left side plate",
+  "tag": "",
+  "need": [
+   "6 x M3 x 10"
+  ],
+  "img": "d3",
+  "text": "Stand the top plate, the deck and the battery tray on their right-hand ends, in that order, all with their top faces the same way. The top plate's corner blocks point **down** into the robot, like the tray's; the deck's point up. Lower the left plate with its motor over them and put in six M3 x 10. Leave them one turn loose."
+ },
+ {
+  "id": "D4",
+  "title": "Right side plate",
+  "tag": "",
+  "need": [
+   "6 x M3 x 10"
+  ],
+  "img": "d4",
+  "text": "Turn it over onto the left plate, with the motor shaft hanging over the edge of the table. Feed the motor cables and the IMU wires up through the notches of the tray and the deck. Lower the right plate, six M3 x 10. Stand the frame on a flat table and tighten all twelve."
+ },
+ {
+  "id": "D5",
+  "title": "Bumpers and switch",
+  "tag": "",
+  "need": [
+   "2 x bumper",
+   "4 x M3 x 8",
+   "4 x M3 washer",
+   "1 x rocker switch"
+  ],
+  "img": "d5",
+  "text": "A bumper on the front edge and one on the back edge of the top plate, nose down over the edge, two M3 x 8 with washers each. TPU creeps under a screw head: stop when the washer starts to sink in. Push the switch into its cut-out from above until it clicks, with its wires already soldered."
+ },
+ {
+  "id": "E1",
+  "title": "Battery",
+  "tag": "",
+  "need": [
+   "1 x 3S battery"
+  ],
+  "img": "e1",
+  "text": "Slide the pack onto the tray from the front, long side first, until it is centred between the strap slots. There is 12 mm at each end for the leads. Do not connect it yet."
+ },
+ {
+  "id": "E2",
+  "title": "Two straps",
+  "tag": "",
+  "need": [],
+  "img": "e2",
+  "text": "A strap through each pair of slots, round the pack, pulled firm. The pack must not slide when you shake the robot: a pack that moves changes the balance point."
+ },
+ {
+  "id": "E3",
+  "title": "Wheels",
+  "tag": "x 2",
+  "need": [
+   "1 x wheel",
+   "1 x M3 x 10"
+  ],
+  "img": "e3",
+  "text": "Push a wheel on each shaft, flat to flat, until the hub is 3 mm from the side plate (a 3 mm hex key laid against the plate is the gauge). Tighten the M3 x 10 set screw onto the flat of the shaft."
+ }
+]

@@ -3,13 +3,13 @@
 # values go in params.toml under [identified] and take precedence (docs/06-tune.md).
 
 [mass]
-body_mass_kg = 1.0318
-com_height_m = 0.02576
+body_mass_kg = 1.0521
+com_height_m = 0.02677
 com_forward_m = 8e-05
-body_inertia_axle_kgm2 = 0.0022197
-body_inertia_com_kgm2 = 0.001535
+body_inertia_axle_kgm2 = 0.0023782
+body_inertia_com_kgm2 = 0.0016244
 wheels_mass_kg = 0.1112
 wheels_inertia_kgm2 = 0.0001652
 wheel_radius_m = 0.045
-track_m = 0.15
-static_lean_rad = -0.00313
+track_m = 0.17
+static_lean_rad = -0.00295

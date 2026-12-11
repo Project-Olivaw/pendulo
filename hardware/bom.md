@@ -18,7 +18,7 @@ to be replaced by a caliper reading when the part is on the bench.
 | M3 heat-set inserts, about 5.7 mm long | 22 | `[measure]` the outer diameter: the holes are 4.0 mm |
 | M3 washers | 4 | |
 | M2 x 4 self-tapping screws | 2 | For the IMU. Double-sided tape works too |
-| Filament: PETG black, PLA+ orange, TPU 95A black | 175 g, 39 g, 71 g | Estimates from `CAD_REPORT.md` |
+| Filament: PETG black, PLA+ orange, TPU 95A black | 182 g, 49 g, 75 g | Estimates from `CAD_REPORT.md` |
 | USB logic analyser | 1 | For the step pulse test, not for the robot |
 
 ## In transit
@@ -38,11 +38,11 @@ shaft before two wheels are printed. Orientation and estimated mass are in
 | --- | --- | --- | --- |
 | `fit_hub` | 1 | PETG | Test piece for the shaft fit. Not part of the robot |
 | `side_plate` | 2 | PETG | Motor mount and frame side |
-| `battery_tray` | 1 | PETG | Lower cross member; the IMU screws under it |
+| `battery_tray` | 1 | PETG | Lower cross member, flat on top so the pack slides out; the IMU screws under it |
 | `deck` | 1 | PETG | Middle cross member; carries the board |
 | `top_plate` | 1 | PLA+ | Top cross member, with the switch cut-out |
 | `board_clamp` | 2 | PLA+ | Hold the prototype board on the deck |
-| `bumper` | 2 | TPU | What the robot lands on |
+| `bumper` | 2 | TPU | On the top plate, front and back: what the robot lands on |
 | `wheel` | 2 | PETG | D-bore hub and rim in one piece |
 | `tyre` | 2 | TPU | Printed 1 mm under size, stretched over the rim |
 
@@ -77,11 +77,11 @@ Planned, not needed for the first build:
 | --- | --- | --- |
 | M3 x 8 | 8 | Motors to the side plates (four each), into the motor's own thread |
 | M3 x 8 | 4 | Board clamps to the deck |
-| M3 x 8, with washer | 4 | Bumpers to the battery tray and the deck |
+| M3 x 8, with washer | 4 | Bumpers to the top plate |
 | M3 x 10 | 12 | Side plates to the three cross members (two per joint) |
 | M3 x 10 | 2 | Wheel set screws, onto the flat of the shaft |
 | M3 heat-set insert | 12 | Ends of the three cross members |
 | M3 heat-set insert | 4 | Deck, for the board clamps |
-| M3 heat-set insert | 4 | Battery tray and deck, for the bumpers |
+| M3 heat-set insert | 4 | Top plate, for the bumpers |
 | M3 heat-set insert | 2 | Wheel hubs, radial |
 | M2 x 4 self-tapping | 2 | IMU under the battery tray |
