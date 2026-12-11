@@ -1,0 +1,59 @@
+[package]
+name = "pendulo-fw"
+description = "Pendulo firmware for the ESP32 DevKit V1: a thin Embassy shell around pendulo-core. IMU and step bursts at 250 Hz, TMC2209 setup over UART, BLE for the olivaw-pilot app, a serial console"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# The esp-* crates are pinned exactly and bumped together as one set (the set olivaw-fw uses: it is the one whose Bluetooth links on the classic ESP32).
+[dependencies]
+esp-hal = { version = "=1.1.2", features = ["esp32", "unstable", "log-04"] }
+esp-rtos = { version = "=0.3.0", features = ["esp32", "embassy", "esp-radio", "esp-alloc", "log-04"] }
+esp-radio = { version = "=1.0.0-beta.0", features = ["esp32", "ble", "unstable", "log-04"] }
+esp-alloc = "=0.10.0"
+esp-bootloader-esp-idf = { version = "=0.5.0", features = ["esp32"] }
+esp-backtrace = { version = "=0.19.0", features = ["esp32", "panic-handler", "println"] }
+esp-println = { version = "=0.17.0", features = ["esp32", "log-04"] }
+embassy-executor = "=0.10.0"
+embassy-time = "=0.5.1"
+embassy-sync = "=0.7.2"
+embassy-futures = "0.1.2"
+trouble-host = { version = "=0.6.0", features = ["default-packet-pool-mtu-255", "derive"] }
+static_cell = "2.1.1"
+log = "0.4"
+pendulo-board = { path = "../pendulo-board" }
+pendulo-core = { path = "../pendulo-core" }
+pendulo-imu = { path = "../pendulo-imu" }
+pendulo-link = { path = "../pendulo-link" }
+pendulo-params = { path = "../pendulo-params" }
+olivaw-tmc2209 = { path = "../olivaw-tmc2209" }
+
+# esp-hal misbehaves unoptimised (timing, boot): keep dev builds at -Os.
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+doc_markdown = "allow"
+single_match_else = "allow"

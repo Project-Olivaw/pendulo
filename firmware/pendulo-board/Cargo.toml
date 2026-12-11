@@ -1,0 +1,35 @@
+[package]
+name = "pendulo-board"
+description = "Board support for Pendulo on the ESP32 DevKit V1: the pin map, step pulses on RMT, the TMC2209 UART, I2C for the IMU, the battery ADC, LED and button"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# The esp-* crates are pinned exactly and bumped together as one set (the set olivaw-fw uses: it is the one whose Bluetooth links on the classic ESP32).
+[dependencies]
+esp-hal = { version = "=1.1.2", features = ["esp32", "unstable", "log-04"] }
+embassy-sync = "=0.8.0" # what embassy-embedded-hal 0.6 is built on
+embassy-embedded-hal = { version = "=0.6.0", default-features = false }
+embassy-futures = "0.1.2"
+static_cell = "2.1.1"
+nb = "1"
+log = "0.4"
+pendulo-params = { path = "../pendulo-params" }
+pendulo-stepper = { path = "../pendulo-stepper" }
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+doc_markdown = "allow"
+single_match_else = "allow"
