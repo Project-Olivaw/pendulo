@@ -36,6 +36,14 @@ fi
 if [ -z "${FAST:-}" ]; then
   step "cad: rebuild, interference, printer bed, torque budget"
   "$ROOT/hardware/cad/cad.sh" | tail -4
+  # A STEP file carries the time it was written. Put back the ones where nothing else changed,
+  # and fail if the geometry did: then the committed CAD is stale.
+  for f in $(git -C "$ROOT" diff --name-only -- hardware/cad | grep '\.step$' || true); do
+    git -C "$ROOT" diff --quiet -I'^FILE_NAME' -- "$f" && git -C "$ROOT" checkout -q -- "$f"
+  done
+  if ! git -C "$ROOT" diff --quiet -- hardware/cad; then
+    echo "the CAD outputs changed: commit them"; git -C "$ROOT" diff --stat -- hardware/cad; exit 1
+  fi
 else
   echo "(CAD rebuild skipped)"
 fi

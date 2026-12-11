@@ -11,8 +11,7 @@ export const PROJECT: Project = {
   org: "Project Olivaw",
   repo: "github.com/Project-Olivaw/pendulo",
   links: [
-    { what: "Models, manual, firmware, simulator", url: "github.com/Project-Olivaw/pendulo" },
-    { what: "The maths, step by step", url: "github.com/Project-Olivaw/pendulo/tree/master/docs/derivations" },
+    { what: "Models, manual, firmware, simulator, the maths", url: "github.com/Project-Olivaw/pendulo" },
     { what: "Phone app", url: "github.com/Project-Olivaw/olivaw-pilot" },
   ],
   hero: "hero",

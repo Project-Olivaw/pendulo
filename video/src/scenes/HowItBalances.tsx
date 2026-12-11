@@ -53,7 +53,7 @@ export const HowItBalances: React.FC = () => {
       <svg width={W} height={H} style={{ position: "absolute", opacity: a }}>
         <Ground />
         <g transform={`translate(1380 ${GROUND})`}>
-          {first ? <Robot lean={free} x={0} label /> : <Robot lean={ctl.lean} x={ctl.x} arrow={ctl.lean / 5} label />}
+          {first ? <Robot lean={free} x={0} k={1.55} label /> : <Robot lean={ctl.lean} x={ctl.x} k={1.55} arrow={ctl.lean / 5} label />}
         </g>
       </svg>
       <Headline t={t} from={0.3} to={3.2} top="It always falls." bottom="That is the point." accent={C.red} />
@@ -90,8 +90,8 @@ export const HowItBalances: React.FC = () => {
           <polyline points={trace(false, seg(t, 17.2, 20))} fill="none" stroke={C.orange} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
           <polyline points={trace(true, seg(t, 19, 21.8))} fill="none" stroke={C.blue} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
           <text x={-20} y={-210} fontSize={36} fontWeight={700} fill={C.muted}>tilt after a push</text>
-          <text x={520} y={-110} fontSize={44} fontWeight={900} fill={C.orange} opacity={seg(t, 17.6, 18.2)}>PID cascade</text>
-          <text x={520} y={-50} fontSize={44} fontWeight={900} fill={C.blue} opacity={seg(t, 19.4, 20)}>LQR</text>
+          <text x={520} y={-175} fontSize={44} fontWeight={900} fill={C.orange} opacity={seg(t, 17.6, 18.2)}>PID cascade</text>
+          <text x={520} y={-118} fontSize={44} fontWeight={900} fill={C.blue} opacity={seg(t, 19.4, 20)}>LQR</text>
           <text x={0} y={250} fontSize={32} fontWeight={600} fill={C.muted}>A sketch. The measured curves replace it after the build.</text>
         </g>
       </svg>
