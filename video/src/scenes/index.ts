@@ -2,5 +2,8 @@
 import React from "react";
 
 import { Card } from "../kit/types";
+import { HowItBalances } from "./HowItBalances";
 
-export const SCENES: Record<string, React.FC<{ card: Card; dur: number }>> = {};
+export const SCENES: Record<string, React.FC<{ card: Card; dur: number }>> = {
+  how: HowItBalances,
+};
