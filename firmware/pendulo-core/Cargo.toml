@@ -1,0 +1,22 @@
+[package]
+name = "pendulo-core"
+description = "Every decision Pendulo makes: the safety state machine, the balance loop, the serial commands and the telemetry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+pendulo-params.workspace = true
+olivaw-estimation.workspace = true
+olivaw-control.workspace = true
+pendulo-stepper.workspace = true
+pendulo-link.workspace = true
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+[lints]
+workspace = true

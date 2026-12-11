@@ -115,6 +115,16 @@ pub const TMC_EXPECT_IRUN: u8 = 17;
 pub const TMC_EXPECT_IHOLD: u8 = 10;
 /// Cells in series.
 pub const BATTERY_CELLS: u8 = 3;
+/// Full pack (LiHV).
+pub const BATTERY_FULL_MV: u16 = 13050;
+/// Warn below this.
+pub const BATTERY_LOW_MV: u16 = 10800;
+/// Refuse to balance below this.
+pub const BATTERY_EMPTY_MV: u16 = 10500;
+/// Pack + to the ADC pin.
+pub const BATTERY_DIVIDER_TOP_OHM: u32 = 100000;
+/// ADC pin to ground.
+pub const BATTERY_DIVIDER_BOTTOM_OHM: u32 = 22000;
 /// Advertised name; olivaw-pilot filters on it.
 pub const BLE_NAME: &str = "PENDULO";
 /// GPIO, i2c_sda_gpio.

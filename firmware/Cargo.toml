@@ -1,0 +1,69 @@
+# Péndulo firmware: ESP32 DevKit V1 (classic ESP32), two steppers on TMC2209, MPU-6500.
+#
+# Two kinds of crates:
+# - host-tested `no_std` libraries (the members below): every decision the robot makes;
+# - `pendulo-board` and the `pendulo-fw` binary: built only for `xtensa-esp32-none-elf`, from inside
+#   their own folders (each has a `rust-toolchain.toml` and a `.cargo/config.toml`).
+#
+# Host checks: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+# Device:      . ~/export-esp.sh && cd pendulo-fw && cargo build --release
+[workspace]
+resolver = "2"
+members = [
+    "pendulo-params",
+    "olivaw-estimation",
+    "olivaw-control",
+    "olivaw-tmc2209",
+    "pendulo-stepper",
+    "pendulo-link",
+    "pendulo-imu",
+    "pendulo-core",
+]
+exclude = ["pendulo-board", "pendulo-fw"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Project-Olivaw/pendulo"
+
+[workspace.dependencies]
+pendulo-params = { path = "pendulo-params" }
+olivaw-estimation = { path = "olivaw-estimation" }
+olivaw-control = { path = "olivaw-control" }
+olivaw-tmc2209 = { path = "olivaw-tmc2209" }
+pendulo-stepper = { path = "pendulo-stepper" }
+pendulo-link = { path = "pendulo-link" }
+pendulo-imu = { path = "pendulo-imu" }
+pendulo-core = { path = "pendulo-core" }
+embedded-hal-async = "1.0"
+libm = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+many_single_char_names = "allow"
+similar_names = "allow"
+float_cmp = "allow"
+match_same_arms = "allow"
+format_collect = "allow"
+missing_panics_doc = "allow"
+
+[profile.dev]
+opt-level = 1

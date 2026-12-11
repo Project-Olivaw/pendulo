@@ -118,6 +118,11 @@ def render(d: Design) -> str:
         ("TMC_EXPECT_IRUN", "u8", str(cs_run), "CS the sim computed for the run current: the firmware must agree."),
         ("TMC_EXPECT_IHOLD", "u8", str(cs_hold), "CS for the hold current."),
         ("BATTERY_CELLS", "u8", str(p["battery"]["cells"]), "Cells in series."),
+        ("BATTERY_FULL_MV", "u16", str(p["battery"]["full_mv"]), "Full pack (LiHV)."),
+        ("BATTERY_LOW_MV", "u16", str(p["battery"]["low_mv"]), "Warn below this."),
+        ("BATTERY_EMPTY_MV", "u16", str(p["battery"]["empty_mv"]), "Refuse to balance below this."),
+        ("BATTERY_DIVIDER_TOP_OHM", "u32", str(p["battery"]["divider_top_ohm"]), "Pack + to the ADC pin."),
+        ("BATTERY_DIVIDER_BOTTOM_OHM", "u32", str(p["battery"]["divider_bottom_ohm"]), "ADC pin to ground."),
         ("BLE_NAME", "&str", f'"{p["ble"]["name"]}"', "Advertised name; olivaw-pilot filters on it."),
     ]
     rows += [(f"PIN_{key[:-5].upper()}", "u8", str(v), f"GPIO, {key}.") for key, v in pins.items()]

@@ -123,6 +123,9 @@ cells = 3
 full_mv = 13050
 nominal_mv = 11400
 empty_mv = 10500                # stop here: 3.5 V per cell under load
+low_mv = 10800                  # warn here: 3.6 V per cell
+divider_top_ohm = 100000        # pack + to GPIO34
+divider_bottom_ohm = 22000      # GPIO34 to ground: 13.05 V reads as 2.35 V
 strap_width_mm = 20.0
 strap_thickness_mm = 2.0
 

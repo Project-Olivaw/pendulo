@@ -1,0 +1,16 @@
+[package]
+name = "pendulo-params"
+description = "Constants shared by the simulator and the firmware, generated from hardware/params.toml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+
+[lints]
+workspace = true
